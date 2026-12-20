@@ -1,0 +1,34 @@
+question,expected_answer,expected_source
+What are Python data types?,Python has int float str bool list tuple dict and set data types.,01_python_basics.pdf
+What is a Python list?,A list stores multiple items and is mutable.,03_python_data_structures.pdf
+What is a Python tuple?,A tuple stores multiple items and is immutable.,03_python_data_structures.pdf
+What is a Python dictionary?,A dictionary stores data in key-value pairs.,03_python_data_structures.pdf
+What is the difference between a list and a tuple?,A list is mutable while a tuple is immutable.,03_python_data_structures.pdf
+What is a Python set?,A set is an unordered collection of unique elements.,03_python_data_structures.pdf
+What is a Python loop?,A loop is used to execute a block of code repeatedly.,02_python_control_flow.pdf
+What is NumPy?,NumPy is a Python library used for numerical computing.,05_numpy_array_creation.pdf
+What is a NumPy array?,A NumPy array is a collection of elements stored in a structured format.,05_numpy_array_creation.pdf
+What is the difference between a list and a NumPy array?,Python lists can store different data types while NumPy arrays generally store elements of the same data type.,05_numpy_array_creation.pdf
+What is array shape in NumPy?,Shape represents the dimensions of a NumPy array.,05_numpy_array_creation.pdf
+What is broadcasting in NumPy?,Broadcasting allows NumPy to perform operations on arrays with different shapes when compatible.,07_numpy_broadcasting.pdf
+What is Pandas?,Pandas is a Python library used for data manipulation and analysis.,08_pandas_user_guide.pdf
+What is a DataFrame?,A DataFrame is a two-dimensional tabular data structure.,08_pandas_user_guide.pdf
+What is a Series in Pandas?,A Series is a one-dimensional labeled data structure.,08_pandas_user_guide.pdf
+How do you read a CSV file using Pandas?,The read_csv function is used to load CSV files into a DataFrame.,08_pandas_user_guide.pdf
+What is the difference between loc and iloc?,loc selects data using labels while iloc selects data using integer positions.,08_pandas_user_guide.pdf
+How do you handle missing values in Pandas?,Missing values can be handled using functions like isnull dropna and fillna.,10_pandas_missing_data.pdf
+What is groupby in Pandas?,Groupby is used to group data based on one or more columns and perform operations.,11_pandas_groupby.pdf
+What is data cleaning?,Data cleaning is the process of identifying and correcting missing duplicate or incorrect data.,20_sklearn_preprocessing.pdf
+What is mean in statistics?,Mean is the average of a set of numerical values.,14_python_statistics.pdf
+What is median in statistics?,Median is the middle value of sorted data.,14_python_statistics.pdf
+What is mode in statistics?,Mode is the value that appears most frequently in a dataset.,14_python_statistics.pdf
+What is standard deviation?,Standard deviation measures how spread out values are from the mean.,14_python_statistics.pdf
+What is Matplotlib?,Matplotlib is a Python library used for creating data visualizations.,12_matplotlib_pyplot.pdf
+What is a line plot?,A line plot displays data points connected by lines.,12_matplotlib_pyplot.pdf
+What is a bar chart?,A bar chart represents categorical data using rectangular bars.,12_matplotlib_pyplot.pdf
+What is a histogram?,A histogram shows the frequency distribution of numerical data.,12_matplotlib_pyplot.pdf
+What is a scatter plot?,A scatter plot shows the relationship between two numerical variables.,12_matplotlib_pyplot.pdf
+What is Machine Learning?,Machine Learning enables computers to learn patterns from data and make predictions.,17_sklearn_getting_started.pdf
+What is supervised learning?,Supervised learning uses labeled data to train a model.,18_sklearn_supervised_learning.pdf
+What is classification?,Classification is a machine learning task that predicts categorical labels.,18_sklearn_supervised_learning.pdf
+What is regression?,Regression is a machine learning task that predicts continuous numerical values.,18_sklearn_supervised_learning.pdf

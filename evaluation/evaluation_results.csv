@@ -1,0 +1,1246 @@
+question,expected_answer,actual_answer,expected_source,retrieved_sources,retrieval_hit_at_3,faithfulness_similarity_proxy,answer_similarity_proxy
+What are Python data types?,Python has int float str bool list tuple dict and set data types.,"**Python data types**
+
+Python has a set of built‑in data types that you can use to store different kinds of values.  
+The most common ones are:
+
+| Type | What it holds | Example |
+|------|---------------|---------|
+| `int` | Whole numbers | `42` |
+| `float` | Decimal numbers | `3.14` |
+| `str` | Text (Unicode) | `""Hello, world!""` |
+| `bool` | True/False | `True` |
+| `list` | Ordered, mutable collection | `[1, 2, 3]` |
+| `tuple` | Ordered, immutable collection | `(1, 2, 3)` |
+| `dict` | Key‑value pairs | `{""name"": ""Asha"", ""age"": 22}` |
+| `set` | Unordered collection of unique items | `{1, 2, 3}` |
+
+### How they work
+- **Immutability**: `int`, `float`, `str`, `tuple`, and `frozenset` cannot be changed after creation.  
+- **Mutability**: `list`, `dict`, and `set` can be modified (items added, removed, or changed).  
+- **Labeling**: `dict` and `set` use keys or values to organize data, while `list` and `tuple` use positions.
+
+### Quick example
+
+```python
+# Create variables of different types
+name = ""Asha""          # str
+age = 22               # int
+score = 91.5           # float
+active = True          # bool
+
+# Collections
+numbers = [1, 2, 3]    # list
+info = {""name"": name, ""age"": age}  # dict
+unique = {1, 2, 3}     # set
+
+print(name, age, score, active)
+print(numbers, info, unique)
+```
+
+This prints the values and shows how each type is used in practice.",01_python_basics.pdf,"01_python_basics.pdf, 08_pandas_user_guide.pdf, 14_python_statistics.pdf",1,0.36,0.454
+What is a Python list?,A list stores multiple items and is mutable.,"A Python list is a built‑in data type that stores an ordered, mutable collection of items.
+
+**Key features**
+
+- **Ordered** – the items keep the order in which they were added.
+- **Mutable** – you can change, add, or remove elements after the list is created.
+- **Indexable** – each element can be accessed by its position (0‑based index).
+- **Supports common operations** – `append()`, `extend()`, `remove()`, slicing, etc.
+
+**Example**
+
+```python
+# Create a list
+fruits = [""apple"", ""banana"", ""cherry""]
+
+# Access by index
+print(fruits[1])          # banana
+
+# Add an item
+fruits.append(""date"")     # list becomes ['apple', 'banana', 'cherry', 'date']
+
+# Remove an item
+fruits.remove(""banana"")   # list becomes ['apple', 'cherry', 'date']
+
+# Slice a portion
+print(fruits[1:3])        # ['cherry', 'date']
+```
+
+In this example, the list `fruits` holds strings, but a list can contain any mix of data types, even other lists or objects. The ability to modify the list makes it useful for many programming tasks, such as collecting data, building dynamic collections, or implementing algorithms that require frequent updates.",03_python_data_structures.pdf,"01_python_basics.pdf, 03_python_data_structures.pdf, 08_pandas_user_guide.pdf",1,0.135,0.192
+What is a Python tuple?,A tuple stores multiple items and is immutable.,"A Python tuple is a **fixed, ordered collection of values** that cannot be changed after it is created.
+
+**Key points**
+
+- **Ordered** – the elements keep the order you put them in, and you can access them by index.
+- **Immutable** – once a tuple is created, you cannot add, remove, or modify its elements.
+- **Use‑case** – ideal for grouping related values that should stay together, like coordinates or a record that shouldn’t change.
+
+**Example**
+
+```python
+# Create a tuple of coordinates
+point = (3, 5)
+
+# Access elements
+x = point[0]   # 3
+y = point[1]   # 5
+
+# Trying to change an element raises an error
+# point[0] = 10   # TypeError: 'tuple' object does not support item assignment
+```
+
+Because tuples are immutable, they can be used as keys in dictionaries or stored in sets, unlike lists. This makes them useful when you need a stable, hashable collection of values.",03_python_data_structures.pdf,"01_python_basics.pdf, 03_python_data_structures.pdf, 01_python_basics.pdf",1,0.203,0.152
+What is a Python dictionary?,A dictionary stores data in key-value pairs.,"A Python dictionary is a **collection of key‑value pairs** that lets you look up a value by its key.
+
+**Key points**
+
+- **Keys** must be unique and immutable (e.g., strings, numbers, tuples).
+- **Values** can be any type and may be duplicated.
+- Dictionaries are **unordered** (prior to Python 3.7) but maintain insertion order from Python 3.7 onward.
+- They are **mutable**: you can add, change, or delete items after creation.
+
+**Typical operations**
+
+| Operation | Example | What it does |
+|-----------|---------|--------------|
+| Create | `d = {""name"": ""Asha"", ""score"": 90}` | Builds a new dictionary |
+| Access | `d[""name""]` | Retrieves the value for key `""name""` |
+| Add/Update | `d[""age""] = 22` | Adds a new key or updates an existing one |
+| Delete | `del d[""score""]` | Removes the key‑value pair |
+| Iterate | `for k, v in d.items():` | Loops over keys and values |
+
+**Practical example**
+
+```python
+# Create a dictionary with student info
+student = {""name"": ""Asha"", ""score"": 90, ""active"": True}
+
+# Access a value
+print(student[""name""])          # Asha
+
+# Add a new key-value pair
+student[""age""] = 22
+
+# Update an existing value
+student[""score""] = 95
+
+# Remove a key
+del student[""active""]
+
+# Iterate over items
+for key, value in student.items():
+    print(f""{key}: {value}"")
+```
+
+This prints:
+
+```
+name: Asha
+score: 95
+age: 22
+```
+
+So a dictionary is a flexible, fast way to associate unique keys with arbitrary values.",03_python_data_structures.pdf,"01_python_basics.pdf, 03_python_data_structures.pdf, 01_python_basics.pdf",1,0.363,0.278
+What is the difference between a list and a tuple?,A list is mutable while a tuple is immutable.,"**Direct answer**  
+A list is a mutable, ordered collection that can be changed after creation, while a tuple is an immutable, ordered collection that cannot be altered once created.
+
+**Concept explained**
+
+- **Ordered** – Both lists and tuples keep the elements in the order you put them in, so you can access items by index.
+- **Mutability**  
+  - *List*: You can add, remove, or change elements (`append()`, `remove()`, assignment).  
+  - *Tuple*: Once created, its contents are fixed; any attempt to modify it raises an error.
+- **Use cases**  
+  - *List*: When you need a flexible container that will change over time (e.g., collecting data in a loop).  
+  - *Tuple*: When you want to guarantee that the data stays constant (e.g., coordinates, fixed configuration, keys for dictionaries).
+
+**Practical example**
+
+```python
+# List example
+numbers = [1, 2, 3]
+numbers.append(4)          # [1, 2, 3, 4]
+numbers[0] = 10            # [10, 2, 3, 4]
+
+# Tuple example
+coords = (10, 20)
+# coords[0] = 5          # ❌ TypeError: 'tuple' object does not support item assignment
+```
+
+**Summary table**
+
+| Feature | List | Tuple |
+|---------|------|-------|
+| Mutability | Yes | No |
+| Syntax | `[ ]` | `( )` |
+| Typical use | Dynamic collections | Fixed, hashable collections |
+| Common methods | `append()`, `extend()`, `remove()` | None (immutable) |
+
+So, choose a list when you need to modify the collection, and a tuple when you want an unchangeable sequence.",03_python_data_structures.pdf,"03_python_data_structures.pdf, 01_python_basics.pdf, 08_pandas_user_guide.pdf",1,0.195,0.253
+What is a Python set?,A set is an unordered collection of unique elements.,"A Python set is a built‑in collection type that stores **unique** values and allows fast membership tests.
+
+**Key points**
+
+- **Uniqueness** – duplicate items are automatically discarded.
+- **Unordered** – elements have no fixed position; you can’t index or slice a set.
+- **Mutable** – you can add or remove items, but the items themselves must be hashable (e.g., numbers, strings, tuples).
+- **Set operations** – supports mathematical operations such as union (`|`), intersection (`&`), difference (`-`), and symmetric difference (`^`).
+
+**Practical example**
+
+```python
+# Create a set with some duplicate values
+fruits = {""apple"", ""banana"", ""apple"", ""orange""}
+
+print(fruits)          # {'apple', 'banana', 'orange'}  (duplicates removed)
+
+# Add a new fruit
+fruits.add(""mango"")
+print(fruits)          # {'apple', 'banana', 'orange', 'mango'}
+
+# Remove a fruit
+fruits.discard(""banana"")
+print(fruits)          # {'apple', 'orange', 'mango'}
+
+# Set operations
+vegetables = {""carrot"", ""lettuce"", ""apple""}
+print(fruits & vegetables)   # {'apple'}  (intersection)
+print(fruits | vegetables)   # {'apple', 'orange', 'mango', 'carrot', 'lettuce'}  (union)
+```
+
+In summary, a Python set is a convenient way to keep a collection of unique, unordered items and to perform set‑theoretic operations efficiently.",03_python_data_structures.pdf,"01_python_basics.pdf, 03_python_data_structures.pdf, 01_python_basics.pdf",1,0.163,0.197
+What is a Python loop?,A loop is used to execute a block of code repeatedly.,"A Python loop is a block of code that repeats automatically until a condition is met.  
+Python has two main types of loops:
+
+* **`for` loop** – iterates over each item in an iterable (list, string, range, etc.).  
+* **`while` loop** – keeps running as long as a Boolean expression stays `True`.
+
+---
+
+### `for` loop
+
+```python
+for i in range(3):          # range(3) → 0, 1, 2
+    print(i)
+```
+
+* `range(3)` produces the sequence 0, 1, 2.  
+* The loop body (`print(i)`) runs once for each value, printing 0, then 1, then 2.
+
+### `while` loop
+
+```python
+count = 0
+while count < 3:            # condition is True while count < 3
+    print(count)
+    count += 1              # update the condition variable
+```
+
+* The body executes, then the condition is checked again.  
+* When `count` becomes 3, the condition is `False` and the loop stops.
+
+---
+
+### Common loop controls
+
+| Keyword | Purpose |
+|---------|---------|
+| `break` | Exits the loop immediately |
+| `continue` | Skips the rest of the current iteration and starts the next one |
+
+---
+
+**Key takeaways**
+
+* Loops let you process collections or repeat actions without writing the same code many times.  
+* Use `for` when you know the items to iterate over; use `while` when you need to loop until a condition changes.  
+* Always ensure the loop’s condition eventually becomes `False`, otherwise you’ll create an infinite loop.",02_python_control_flow.pdf,"01_python_basics.pdf, 02_python_control_flow.pdf, 05_numpy_array_creation.pdf",1,0.241,0.206
+What is NumPy?,NumPy is a Python library used for numerical computing.,"**Direct answer:**  
+NumPy is a Python library that makes it fast and easy to work with large, multi‑dimensional arrays of numbers.
+
+**What it gives you**
+
+- **ndarray** – a single, homogeneous array that can hold any numeric type (int, float, complex, etc.).  
+- **Vectorized operations** – you can add, multiply, or apply math functions to whole arrays at once, without explicit loops.  
+- **Convenient creation tools** – functions like `np.array`, `np.zeros`, `np.ones`, `np.arange`, and `np.linspace` let you build arrays quickly.  
+- **Broadcasting** – NumPy automatically expands arrays of different shapes so you can perform element‑wise operations without copying data.  
+- **Indexing & slicing** – zero‑based indexing and slicing syntax (`array[row, col]`, `array[start:stop:step]`) let you access and modify sub‑parts of an array efficiently.
+
+**Why it matters**
+
+- **Speed** – NumPy’s operations are implemented in compiled C, so they run much faster than plain Python loops.  
+- **Memory efficiency** – a single `ndarray` stores data in contiguous memory, reducing overhead.  
+- **Foundation for other libraries** – many scientific libraries (Pandas, SciPy, scikit‑learn, TensorFlow) rely on NumPy arrays.
+
+**Quick example**
+
+```python
+import numpy as np
+
+# Create a 2‑D array
+a = np.array([[1, 2, 3],
+              [4, 5, 6]])
+
+# Add a constant to every element
+b = a + 10
+print(b)
+# Output:
+# [[11 12 13]
+#  [14 15 16]]
+```
+
+In this snippet, `a` is an `ndarray`. Adding `10` broadcasts the scalar to every element, producing a new array `b`. This shows the core idea: NumPy lets you work with whole arrays in a concise, efficient way.",05_numpy_array_creation.pdf,"05_numpy_array_creation.pdf, 07_numpy_broadcasting.pdf, 06_numpy_indexing.pdf",1,0.481,0.124
+What is a NumPy array?,A NumPy array is a collection of elements stored in a structured format.,"A **NumPy array** is the core data structure of the NumPy library.  
+It is a homogeneous (all elements have the same type) and multidimensional container that stores data in a contiguous block of memory, which makes numerical operations fast and efficient.
+
+**Key points**
+
+- **Homogeneous** – every element in the array has the same data type (e.g., all integers, all floats).
+- **Multidimensional** – can be 1‑D, 2‑D, 3‑D, etc., and is indexed with comma‑separated indices.
+- **Contiguous memory** – the data is stored in a single block, so NumPy can use low‑level optimizations and vectorized operations.
+
+**Simple example**
+
+```python
+import numpy as np
+
+# Create a 2‑D array of integers
+arr = np.array([[1, 2, 3],
+                [4, 5, 6]])
+
+print(arr)          # prints the array
+print(arr.shape)    # (2, 3) – 2 rows, 3 columns
+print(arr.dtype)    # dtype('int64') – the data type of all elements
+```
+
+In this example, `arr` is a NumPy array that holds six integers in a 2‑by‑3 grid. All operations on `arr` (like addition, multiplication, slicing, etc.) are performed efficiently thanks to its underlying contiguous memory layout.",05_numpy_array_creation.pdf,"05_numpy_array_creation.pdf, 07_numpy_broadcasting.pdf, 06_numpy_indexing.pdf",1,0.348,0.282
+What is the difference between a list and a NumPy array?,Python lists can store different data types while NumPy arrays generally store elements of the same data type.,"**Direct answer**  
+A Python list is a flexible, heterogeneous container that stores references to arbitrary objects, while a NumPy array is a homogeneous, contiguous block of typed memory designed for fast numerical operations.
+
+**Explanation**
+
+- **Data type**
+  - *List*: can hold any mix of types (ints, strings, objects, etc.).  
+  - *NumPy array*: all elements must be of the same data type (e.g., all `float64`).
+
+- **Memory layout**
+  - *List*: each element is a separate Python object with its own reference count and type information. The list itself holds pointers to these objects, adding overhead.  
+  - *NumPy array*: elements are stored in a single contiguous block of memory, with a single type descriptor for the whole array.
+
+- **Performance**
+  - *List*: operations that iterate over elements are Python‑level and relatively slow.  
+  - *NumPy array*: vectorised operations are implemented in C and run at native speed, making them much faster for large numeric data.
+
+- **Use case**
+  - *List*: general‑purpose, when you need to mix data types or use Python’s built‑in list methods.  
+  - *NumPy array*: numerical computing, scientific calculations, and any situation where speed and memory efficiency matter.
+
+**Quick code comparison**
+
+```python
+# Python list
+lst = [1, 2, 3, 4, 5]          # can also mix types: [1, 'a', 3.5]
+
+# NumPy array
+import numpy as np
+arr = np.array([1, 2, 3, 4, 5])  # all elements must be the same type
+
+# Vectorised operation (fast)
+arr_squared = arr ** 2          # runs in C, no Python loop
+```
+
+In summary, choose a list for flexibility and mixed data, and choose a NumPy array when you need efficient, fast numerical computations.",05_numpy_array_creation.pdf,"05_numpy_array_creation.pdf, 07_numpy_broadcasting.pdf, 06_numpy_indexing.pdf",1,0.37,0.263
+What is array shape in NumPy?,Shape represents the dimensions of a NumPy array.,"**Direct answer**  
+In NumPy, the *shape* of an array is a tuple that tells you how many elements it has along each axis (dimension). It’s the array’s “size signature”.
+
+---
+
+### What shape means
+
+- **Number of dimensions** – the length of the shape tuple.  
+  *Example:* a 2‑D array has shape `(m, n)`; a 3‑D array has shape `(p, q, r)`.
+- **Size per dimension** – each number in the tuple is the count of elements along that axis.  
+  *Example:* shape `(3, 4)` means 3 rows and 4 columns.
+
+The shape is stored in the array’s `.shape` attribute:
+
+```python
+import numpy as np
+
+a = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(a.shape)   # (2, 3)
+```
+
+---
+
+### Why shape matters
+
+- **Broadcasting**: When performing element‑wise operations, NumPy compares shapes from the right. Two dimensions are compatible if they are equal or one of them is `1`.  
+  *Example:*  
+  ```python
+  a = np.array([[1], [2], [3]])      # shape (3, 1)
+  b = np.array([10, 20])             # shape (2,)
+  print(a + b)                       # shape (3, 2)
+  ```
+  Here, the missing leading dimension of `b` is treated as `1`, so broadcasting works.
+
+- **Indexing & slicing**: Knowing the shape helps you understand how to access or reshape parts of the array.
+
+---
+
+### Quick reference table
+
+| Property | What it is | Example |
+|----------|------------|---------|
+| `ndim`   | Number of dimensions | `a.ndim` → `2` |
+| `shape`  | Tuple of sizes per axis | `a.shape` → `(2, 3)` |
+| `size`   | Total number of elements | `a.size` → `6` |
+
+---
+
+**Bottom line:**  
+The shape of a NumPy array is a concise description of its dimensional layout, essential for arithmetic, broadcasting, and data manipulation.",05_numpy_array_creation.pdf,"07_numpy_broadcasting.pdf, 05_numpy_array_creation.pdf, 06_numpy_indexing.pdf",1,0.371,0.568
+What is broadcasting in NumPy?,Broadcasting allows NumPy to perform operations on arrays with different shapes when compatible.,"**Direct answer**  
+Broadcasting is NumPy’s way of automatically expanding arrays of different shapes so that they can be used together in element‑wise operations without explicitly copying data.
+
+**How it works**  
+- NumPy compares the shapes of two arrays starting from the trailing (right‑most) dimensions.  
+- Two dimensions are *compatible* if they are equal **or** if one of them is `1`.  
+- If one array is missing a leading dimension, that dimension is treated as `1`.  
+- When the shapes are compatible, NumPy “stretches” the smaller array along the `1` dimensions so that both arrays have the same shape for the operation.
+
+**Why it matters**  
+- You can add a column vector to a matrix, multiply a scalar by a whole array, or combine arrays of different sizes without writing loops.  
+- No extra memory is allocated for the stretched array; NumPy just uses the same data with a different view.
+
+**Example**
+
+```python
+import numpy as np
+
+# 3×1 column vector
+a = np.array([[1], [2], [3]])   # shape (3, 1)
+
+# 1×2 row vector
+b = np.array([10, 20])          # shape (1, 2)
+
+# Broadcasting in action
+c = a + b                       # shape (3, 2)
+print(c)
+```
+
+Output:
+
+```
+[[11 21]
+ [12 22]
+ [13 23]]
+```
+
+Explanation of the code:
+- `a` has shape `(3, 1)` and `b` has shape `(1, 2)`.  
+- NumPy treats `b` as if it were `(3, 2)` by repeating its single row three times.  
+- The addition is performed element‑wise, producing a `(3, 2)` result.
+
+**Caution**  
+- If shapes are not compatible (e.g., `(3, 2)` and `(2, 3)`), NumPy raises a `ValueError`.  
+- Broadcasting can create very large intermediate arrays, so be mindful of memory usage when working with huge data.
+
+In short, broadcasting lets you write concise, efficient code for array arithmetic by automatically aligning shapes that differ only by singleton dimensions.",07_numpy_broadcasting.pdf,"07_numpy_broadcasting.pdf, 05_numpy_array_creation.pdf, 07_numpy_broadcasting.pdf",1,0.469,0.223
+What is Pandas?,Pandas is a Python library used for data manipulation and analysis.,"**Direct answer**  
+Pandas is a Python library that provides high‑performance, easy‑to‑use data structures and data analysis tools for working with structured data.
+
+**Concept explained**  
+- **Core objects**  
+  - **Series** – a one‑dimensional labeled array (think of a column).  
+  - **DataFrame** – a two‑dimensional labeled table where each column can hold a different data type (think of a spreadsheet or SQL table).  
+- **Reading data**  
+  - Functions like `read_csv()`, `read_excel()`, and `read_json()` load data into DataFrames.  
+- **Inspecting data**  
+  - `head()`, `tail()`, `info()`, and `describe()` give quick summaries of the data.  
+- **Selecting data**  
+  - `df['column']` selects a column.  
+  - `loc` selects by label (row/column names).  
+  - `iloc` selects by integer position.  
+- **Filtering and transforming**  
+  - Boolean indexing (`df[df['score'] > 80]`) filters rows.  
+  - Methods like `sort_values()`, `value_counts()`, `assign()`, and `apply()` modify or aggregate data.  
+- **Missing data**  
+  - Represented by `NaN`, `NaT`, or `pd.NA`.  
+  - Detected with `isna()`/`isnull()` and `notna()`.  
+  - Handled with `dropna()` (remove) or `fillna()` (replace).
+
+**Practical example**
+
+```python
+import pandas as pd
+
+# Create a simple DataFrame
+data = {'name': ['Alice', 'Bob', 'Charlie'],
+        'score': [85, None, 92]}
+df = pd.DataFrame(data)
+
+# Inspect
+print(df.head())          # shows first rows
+print(df.info())          # shows column types and missing values
+
+# Handle missing data
+df['score'] = df['score'].fillna(df['score'].mean())  # replace NaN with mean
+
+# Filter rows
+high_scores = df[df['score'] > 80]
+print(high_scores)
+```
+
+This snippet demonstrates creating a DataFrame, inspecting it, handling a missing value, and filtering rows—all core Pandas operations.",08_pandas_user_guide.pdf,"08_pandas_user_guide.pdf, 09_pandas_ten_minutes.pdf, 10_pandas_missing_data.pdf",1,0.626,0.255
+What is a DataFrame?,A DataFrame is a two-dimensional tabular data structure.,"A **DataFrame** is Pandas’ main data structure for tabular data.  
+It behaves like a spreadsheet or SQL table:  
+
+- **Two‑dimensional** – rows and columns.  
+- **Labeled** – each row has an index and each column has a name.  
+- **Heterogeneous** – columns can hold different data types (int, float, string, datetime, etc.).  
+
+### Why it matters
+- It lets you perform vectorized operations on whole columns.  
+- It supports powerful indexing, filtering, and aggregation.  
+- It integrates with many other libraries (NumPy, scikit‑learn, matplotlib).
+
+### Quick example
+
+```python
+import pandas as pd
+
+# Create a simple DataFrame
+data = {
+    'Name': ['Alice', 'Bob', 'Charlie'],
+    'Age': [25, 30, 35],
+    'Score': [88.5, 92.0, 79.0]
+}
+df = pd.DataFrame(data)
+
+print(df)
+```
+
+Output:
+
+```
+      Name  Age  Score
+0    Alice   25   88.5
+1      Bob   30   92.0
+2  Charlie   35   79.0
+```
+
+- `df['Age']` selects the **Age** column.  
+- `df.loc[1]` selects the row with index label `1`.  
+- `df.iloc[0, 2]` selects the element in the first row, third column (by integer position).
+
+In short, a DataFrame is a flexible, labeled table that lets you manipulate and analyze structured data efficiently.",08_pandas_user_guide.pdf,"08_pandas_user_guide.pdf, 10_pandas_missing_data.pdf, 20_sklearn_preprocessing.pdf",1,0.298,0.24
+What is a Series in Pandas?,A Series is a one-dimensional labeled data structure.,"A **Series** is Pandas’ simplest data structure.  
+It is a one‑dimensional array that carries an index (labels) along with the data.
+
+**Key points**
+
+- **One‑dimensional** – unlike a DataFrame, a Series holds a single column of values.
+- **Labeled index** – each element has a label, which can be integers, strings, dates, etc.
+- **Homogeneous data type** – all values in a Series are of the same type (e.g., all integers or all strings).
+
+**Practical example**
+
+```python
+import pandas as pd
+
+# Create a Series with default integer index
+s = pd.Series([10, 20, 30], name='scores')
+print(s)
+```
+
+Output:
+
+```
+0    10
+1    20
+2    30
+Name: scores, dtype: int64
+```
+
+Here, `s` is a Series of integers with an implicit index `[0, 1, 2]`.  
+You can also provide a custom index:
+
+```python
+s = pd.Series([10, 20, 30], index=['a', 'b', 'c'], name='scores')
+print(s)
+```
+
+Output:
+
+```
+a    10
+b    20
+c    30
+Name: scores, dtype: int64
+```
+
+Now each value is labeled by a string (`'a'`, `'b'`, `'c'`).  
+Series are the building blocks for DataFrames, which stack multiple Series side by side.",08_pandas_user_guide.pdf,"08_pandas_user_guide.pdf, 09_pandas_ten_minutes.pdf, 09_pandas_ten_minutes.pdf",1,0.2,0.335
+How do you read a CSV file using Pandas?,The read_csv function is used to load CSV files into a DataFrame.,"**Direct answer**  
+Use `pandas.read_csv()` to load a CSV file into a DataFrame.
+
+```python
+import pandas as pd
+
+df = pd.read_csv('path/to/your_file.csv')
+```
+
+**Explanation**  
+
+- `pandas` is the library that provides the `read_csv` function.  
+- `read_csv()` reads the text file, parses the comma‑separated values, and returns a `DataFrame` – a two‑dimensional table with labeled rows and columns.  
+- The function automatically infers column names from the first row (unless you specify otherwise) and detects data types for each column.
+
+**Typical usage steps**
+
+1. **Import pandas**  
+   ```python
+   import pandas as pd
+   ```
+
+2. **Read the file**  
+   ```python
+   df = pd.read_csv('data.csv')
+   ```
+
+3. **Inspect the data**  
+   ```python
+   print(df.head())   # first few rows
+   print(df.info())   # data types and non‑null counts
+   print(df.describe())  # summary statistics for numeric columns
+   ```
+
+**Optional parameters**
+
+- `sep`: change the delimiter if it isn’t a comma (e.g., `sep=';'`).
+- `header`: set to `None` if the file has no header row.
+- `names`: provide a list of column names when `header=None`.
+- `dtype`: force specific data types for columns.
+- `na_values`: specify additional strings that should be treated as missing values.
+
+With these steps you can read any CSV file into a Pandas DataFrame and start exploring or cleaning the data.",08_pandas_user_guide.pdf,"08_pandas_user_guide.pdf, 20_sklearn_preprocessing.pdf, 08_pandas_user_guide.pdf",1,0.44,0.289
+What is the difference between loc and iloc?,loc selects data using labels while iloc selects data using integer positions.,"**Direct answer:**  
+`loc` selects rows/columns by their *labels* (the index or column names).  
+`iloc` selects rows/columns by their *integer positions* (0‑based index).
+
+---
+
+### How they differ
+
+| Feature | `loc` | `iloc` |
+|---------|-------|--------|
+| **What it uses** | Labels (index names, column names) | Integer positions |
+| **Indexing style** | Inclusive of both start and end labels | Inclusive of start, exclusive of end |
+| **Typical syntax** | `df.loc[row_label, col_label]` | `df.iloc[row_index, col_index]` |
+| **Works with** | Any hashable label (strings, dates, etc.) | Only integer positions |
+
+---
+
+### Simple example
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({
+    'name': ['Asha', 'Ravi', 'Lina'],
+    'score': [90, 82, 77]
+}, index=['a', 'b', 'c'])
+
+# Using loc (label based)
+print(df.loc['b', 'score'])   # 82
+
+# Using iloc (position based)
+print(df.iloc[1, 1])          # 82
+```
+
+- `df.loc['b', 'score']` looks for the row whose index label is `'b'` and the column named `'score'`.
+- `df.iloc[1, 1]` looks for the second row (index 1) and the second column (index 1) regardless of what the labels are.
+
+---
+
+### When to use which
+
+- Use **`loc`** when you know the actual labels you want to select (e.g., a date, a string ID).
+- Use **`iloc`** when you want to select by position, such as “the first three rows” or “columns 0 to 2”.
+
+That’s the core difference between `loc` and `iloc`.",08_pandas_user_guide.pdf,"08_pandas_user_guide.pdf, 12_matplotlib_pyplot.pdf, 08_pandas_user_guide.pdf",1,0.351,0.22
+How do you handle missing values in Pandas?,Missing values can be handled using functions like isnull dropna and fillna.,"**Direct answer:**  
+In Pandas you can handle missing values by either **removing** them with `dropna()` or **replacing** them with `fillna()` (or other strategies such as interpolation).
+
+---
+
+### 1. Detecting missing values  
+- `df.isna()` or `df.isnull()` → returns a boolean mask where `True` marks a missing entry.  
+- `df.notna()` → the opposite mask (present values).  
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({'age': [20, None, 25]})
+print(df.isna())
+#    age
+# 0  False
+# 1   True
+# 2  False
+```
+
+---
+
+### 2. Removing missing values  
+- `df.dropna()` removes any row that contains at least one missing value.  
+- You can drop columns instead: `df.dropna(axis=1)`.  
+- Parameters let you control how strict the removal is (`how='all'`, `thresh=2`, etc.).
+
+```python
+df_clean = df.dropna()
+```
+
+---
+
+### 3. Replacing missing values  
+- `df.fillna(value)` replaces all missing entries with the specified `value`.  
+- Common strategies:  
+  - Constant (e.g., `0`, `""missing""`)  
+  - Statistical (mean, median, mode)  
+  - Forward/backward fill (`ffill`, `bfill`)  
+  - Interpolation (`df.interpolate()`)
+
+```python
+# Replace NaN with the column’s median
+df['age'] = df['age'].fillna(df['age'].median())
+```
+
+---
+
+### 4. Choosing a strategy  
+- **Context matters**:  
+  - If a missing age is truly unknown, dropping the row might be appropriate.  
+  - If the age is missing but you still want the record, imputing with the median or mean keeps the dataset size unchanged.  
+- **Check the impact**: after handling, inspect the shape and summary statistics to ensure the operation behaved as expected.
+
+---
+
+**Bottom line:**  
+Use `isna()`/`isnull()` to find missing data, then decide whether to drop it with `dropna()` or fill it with `fillna()` (or other imputation methods) based on what makes sense for your analysis.",10_pandas_missing_data.pdf,"10_pandas_missing_data.pdf, 20_sklearn_preprocessing.pdf, 10_pandas_missing_data.pdf",1,0.598,0.194
+What is groupby in Pandas?,Groupby is used to group data based on one or more columns and perform operations.,"**Direct answer**  
+`groupby` in Pandas is a method that splits a DataFrame or Series into separate groups based on one or more keys, applies a function to each group, and then combines the results back into a single object.
+
+---
+
+### How it works (split‑apply‑combine)
+
+1. **Split** – The data is divided into groups according to the values of one or more columns (the “key”).
+2. **Apply** – A function (e.g., `mean()`, `sum()`, `count()`, `agg()`, a custom lambda, etc.) is executed on each group independently.
+3. **Combine** – The outputs from each group are aggregated into a new DataFrame, Series, or other structure.
+
+---
+
+### Typical usage
+
+```python
+import pandas as pd
+
+df = pd.DataFrame({
+    ""team"": [""A"", ""A"", ""B""],
+    ""points"": [4, 6, 5]
+})
+
+# Group by the 'team' column and compute the mean points per team
+team_means = df.groupby(""team"")[""points""].mean()
+print(team_means)
+```
+
+Output:
+
+```
+team
+A    5.0
+B    5.0
+Name: points, dtype: float64
+```
+
+- `df.groupby(""team"")` creates a GroupBy object.
+- `[""points""]` selects the column to aggregate.
+- `.mean()` calculates the average for each group.
+
+---
+
+### Common aggregation methods
+
+| Method | What it does |
+|--------|--------------|
+| `mean()` | Average value |
+| `sum()` | Total sum |
+| `count()` | Number of non‑null entries |
+| `size()` | Size of each group (including nulls) |
+| `min()` / `max()` | Minimum / maximum value |
+| `agg()` | Apply multiple functions at once |
+
+Example with multiple aggregations:
+
+```python
+summary = df.groupby(""team"")[""points""].agg([""mean"", ""max"", ""count""])
+print(summary)
+```
+
+---
+
+### Key points
+
+- **Flexibility**: You can group by one column, multiple columns, or even a function that transforms the key.
+- **Efficiency**: Pandas implements groupby operations in C, making them fast even on large datasets.
+- **Versatility**: Works with DataFrames, Series, and can be combined with `transform`, `filter`, or custom functions.
+
+---
+
+**Bottom line**: `groupby` is Pandas’ powerful tool for summarizing, transforming, or filtering data by categories, following the classic split‑apply‑combine pattern.",11_pandas_groupby.pdf,"09_pandas_ten_minutes.pdf, 11_pandas_groupby.pdf, 08_pandas_user_guide.pdf",1,0.463,0.284
+What is data cleaning?,Data cleaning is the process of identifying and correcting missing duplicate or incorrect data.,"**Data cleaning** is the process of making a dataset more accurate and reliable by fixing or removing problematic entries.  
+Typical problems it addresses include:
+
+- **Missing values** – empty cells that may be represented as `NaN`, `NaT`, or pandas nullable values (`pd.NA`).  
+- **Duplicate rows** – identical records that can bias analysis.  
+- **Incorrect or inconsistent data** – typos, wrong formats, or values that don’t make sense for the variable.  
+
+The goal is to produce a clean, high‑quality dataset that can be used for analysis or fed into a machine‑learning model.
+
+---
+
+### Key steps in data cleaning
+
+| Step | What it does | Typical pandas tools |
+|------|--------------|----------------------|
+| Detect missing values | Find cells that are empty or `NaN` | `df.isna()`, `df.isnull()` |
+| Handle missing values | Remove or fill gaps | `df.dropna()`, `df.fillna()` |
+| Remove duplicates | Keep only unique rows | `df.drop_duplicates()` |
+| Inspect data types | Ensure each column has the correct dtype | `df.dtypes`, `df.info()` |
+| Summarize data | Get quick stats to spot anomalies | `df.describe()` |
+
+---
+
+### Quick example
+
+```python
+import pandas as pd
+
+# Sample data
+df = pd.DataFrame({
+    'age': [25, None, 30, 25, 30],
+    'name': ['Alice', 'Bob', 'Charlie', 'Alice', 'Charlie']
+})
+
+# 1. Detect missing values
+print(df.isna())
+
+# 2. Fill missing age with the mean
+df['age'] = df['age'].fillna(df['age'].mean())
+
+# 3. Remove duplicate rows
+df = df.drop_duplicates()
+
+print(df)
+```
+
+After these steps, `df` contains only unique rows, no missing ages, and is ready for analysis or modeling.",20_sklearn_preprocessing.pdf,"20_sklearn_preprocessing.pdf, 20_sklearn_preprocessing.pdf, 10_pandas_missing_data.pdf",1,0.47,0.27
+What is mean in statistics?,Mean is the average of a set of numerical values.,"**Direct answer:**  
+The *mean* (often called the arithmetic average) is a measure of central tendency that summarizes a set of numbers by adding them all together and dividing by how many numbers there are.
+
+**Concept explained simply**
+
+- **What it does**: It gives you a single value that represents the “center” of the data set.
+- **How it’s calculated**:  
+  1. Add every number in the data set.  
+  2. Count how many numbers there are.  
+  3. Divide the total sum by that count.
+
+- **Why it matters**:  
+  - It’s easy to compute and understand.  
+  - It’s sensitive to every value, so extreme outliers can pull the mean toward them.
+
+**Practical example in Python**
+
+```python
+import statistics
+
+data = [2, 4, 4, 6, 9]          # sample data
+mean_value = statistics.mean(data)
+
+print(mean_value)   # → 5.0
+```
+
+Explanation of the code:
+
+- `statistics.mean(data)` internally sums the list (`2+4+4+6+9 = 25`) and divides by the number of elements (`5`), yielding `25 / 5 = 5.0`.
+
+**Quick comparison with other central‑tendency measures**
+
+| Measure   | Sensitivity to outliers | Typical use case |
+|-----------|------------------------|------------------|
+| Mean      | High                   | When data are roughly symmetric and you want a single representative value. |
+| Median    | Low                    | When data are skewed or contain outliers. |
+| Mode      | Low                    | When you need the most frequently occurring value. |
+
+The mean is the most common way to describe the “average” value of a numeric data set.",14_python_statistics.pdf,"14_python_statistics.pdf, 14_python_statistics.pdf, 16_numpy_statistics.pdf",1,0.321,0.336
+What is median in statistics?,Median is the middle value of sorted data.,"**Median** is the middle value of a set of numbers when they are arranged in order from smallest to largest.  
+If the number of observations is odd, the median is the single middle number.  
+If the number of observations is even, the median is the average of the two middle numbers.
+
+**Why it matters**
+
+- It is a measure of central tendency, like the mean, but it is less affected by extreme values (outliers).
+- It gives a sense of the “typical” value in a dataset.
+
+**How to find it**
+
+1. Sort the data.
+2. Count how many values there are.
+3. If the count is odd, pick the value at position `(n+1)/2`.  
+   If the count is even, average the values at positions `n/2` and `n/2 + 1`.
+
+**Python example**
+
+```python
+import statistics
+
+data = [2, 4, 4, 6, 9]   # 5 numbers → odd count
+print(statistics.median(data))  # Output: 4
+
+data_even = [1, 3, 5, 7]   # 4 numbers → even count
+print(statistics.median(data_even))  # Output: (3+5)/2 = 4.0
+```
+
+In NumPy, the same can be done with `np.median()` or `np.nanmedian()` if the array contains missing values.",14_python_statistics.pdf,"14_python_statistics.pdf, 16_numpy_statistics.pdf, 14_python_statistics.pdf",1,0.28,0.516
+What is mode in statistics?,Mode is the value that appears most frequently in a dataset.,"**Mode** is the value that occurs most frequently in a data set.  
+If several values tie for the highest frequency, the data set is said to have multiple modes.
+
+- **Single mode** – one value appears more often than any other.  
+- **Multiple modes** – two or more values share the highest frequency.  
+- **No mode** – every value appears only once (or all values have the same frequency).
+
+### Quick example with Python’s `statistics` module
+
+```python
+import statistics
+
+data = [2, 4, 4, 6, 9, 9, 9]   # 9 appears three times, 4 appears twice
+print(statistics.mode(data))          # → 9
+print(statistics.multimode(data))     # → [9]
+```
+
+If the data were `[1, 2, 2, 3, 3]`, `multimode` would return `[2, 3]` because both 2 and 3 appear twice, the highest frequency.
+
+The mode is useful for categorical data or when you want to know the most common observation in a sample.",14_python_statistics.pdf,"14_python_statistics.pdf, 14_python_statistics.pdf, 16_numpy_statistics.pdf",1,0.323,0.39
+What is standard deviation?,Standard deviation measures how spread out values are from the mean.,"**Standard deviation** is a measure of how spread out the values in a data set are around the mean (average).  
+It tells you, on average, how far each data point is from the mean.
+
+---
+
+### How it works
+
+1. **Compute the mean**  
+   \(\bar{x} = \frac{1}{n}\sum_{i=1}^{n}x_i\)
+
+2. **Find each deviation from the mean**  
+   \(d_i = x_i - \bar{x}\)
+
+3. **Square the deviations** (to make them positive)  
+   \(d_i^2\)
+
+4. **Average the squared deviations**  
+   - For a *sample*: \(\frac{1}{n-1}\sum d_i^2\) (sample variance)  
+   - For a *population*: \(\frac{1}{n}\sum d_i^2\) (population variance)
+
+5. **Take the square root** of that average → the standard deviation.
+
+---
+
+### Why it matters
+
+- **Small SD**: data points cluster tightly around the mean.  
+- **Large SD**: data points are spread out widely.
+
+---
+
+### Quick code examples
+
+```python
+import statistics
+data = [2, 4, 4, 6, 9]
+
+# Sample standard deviation
+print(statistics.stdev(data))   # uses n-1 in the denominator
+
+# Population standard deviation
+print(statistics.pstdev(data))  # uses n in the denominator
+```
+
+With NumPy:
+
+```python
+import numpy as np
+a = np.array([2, 4, 4, 6, 9])
+
+print(np.std(a))      # default is population std (n)
+print(np.std(a, ddof=1))  # sample std (n-1)
+```
+
+---
+
+### Quick comparison table
+
+| Statistic | Formula (sample) | Formula (population) |
+|-----------|------------------|----------------------|
+| Variance  | \(\frac{1}{n-1}\sum d_i^2\) | \(\frac{1}{n}\sum d_i^2\) |
+| Standard deviation | \(\sqrt{\text{variance}}\) | \(\sqrt{\text{variance}}\) |
+
+The standard deviation is simply the square root of the variance, giving a spread measure in the same units as the data.",14_python_statistics.pdf,"14_python_statistics.pdf, 14_python_statistics.pdf, 16_numpy_statistics.pdf",1,0.342,0.374
+What is Matplotlib?,Matplotlib is a Python library used for creating data visualizations.,"**Matplotlib** is a Python library that lets you create a wide range of visualizations—static images, animations, and interactive plots. It provides a simple interface (via `pyplot`) for drawing line charts, scatter plots, bar charts, histograms, and many other types of graphs. The library works by creating a *Figure* (the overall canvas) and one or more *Axes* (individual plotting areas) where you can add data, labels, titles, and legends. Once the plot is set up, you display it with `plt.show()`.",12_matplotlib_pyplot.pdf,"12_matplotlib_pyplot.pdf, 13_matplotlib_quick_start.pdf, 13_matplotlib_quick_start.pdf",1,0.405,0.219
+What is a line plot?,A line plot displays data points connected by lines.,"A **line plot** (or line chart) is a type of graph that shows how a set of values changes over a continuous variable—usually time or another ordered axis. It does this by:
+
+- **Plotting each data point** as a dot on the graph.
+- **Connecting the dots with straight lines** to make the trend easy to see.
+
+In Matplotlib, you create a line plot with the `plot()` function:
+
+```python
+import matplotlib.pyplot as plt
+
+# Example data: days of the week vs. sales
+days = [1, 2, 3, 4, 5, 6, 7]
+sales = [120, 150, 130, 170, 160, 180, 200]
+
+plt.plot(days, sales, marker='o', label='Daily sales')
+plt.xlabel('Day')
+plt.ylabel('Sales')
+plt.title('Weekly Sales Trend')
+plt.legend()
+plt.show()
+```
+
+**Key points**
+
+- **Purpose**: Visualize trends, compare series, or show changes over an interval.
+- **Typical use**: Time‑series data, performance metrics, or any ordered sequence.
+- **Matplotlib syntax**: `plt.plot(x, y)` where `x` and `y` are lists or arrays of numbers.
+
+A line plot is a simple yet powerful way to see how values evolve across a continuous domain.",12_matplotlib_pyplot.pdf,"12_matplotlib_pyplot.pdf, 13_matplotlib_quick_start.pdf, 13_matplotlib_quick_start.pdf",1,0.286,0.19
+What is a bar chart?,A bar chart represents categorical data using rectangular bars.,"**Direct answer**  
+A bar chart is a type of graph that displays categorical data with rectangular bars whose lengths are proportional to the values they represent.
+
+**How it works**  
+- Each category is represented by one bar.  
+- The bar’s length (or height) shows the magnitude of the category’s value.  
+- Bars are usually arranged along a horizontal or vertical axis, with the other axis showing the numeric scale.
+
+**Why use it**  
+- Easy to compare discrete groups.  
+- Clear visual impact for showing differences or trends across categories.
+
+**Typical usage in Matplotlib**  
+```python
+import matplotlib.pyplot as plt
+
+categories = ['Apples', 'Bananas', 'Cherries']
+values = [10, 15, 7]
+
+plt.bar(categories, values)   # creates a vertical bar chart
+plt.xlabel('Fruit')
+plt.ylabel('Quantity')
+plt.title('Fruit Sales')
+plt.show()
+```
+
+- `plt.bar()` is the function that draws the bars.  
+- The first argument is the list of categories (x‑positions).  
+- The second argument is the list of numeric values (bar heights).  
+
+Bar charts are ideal when you want a quick visual comparison of a few distinct groups.",12_matplotlib_pyplot.pdf,"12_matplotlib_pyplot.pdf, 12_matplotlib_pyplot.pdf, 13_matplotlib_quick_start.pdf",1,0.319,0.167
+What is a histogram?,A histogram shows the frequency distribution of numerical data.,"A histogram is a type of bar chart that shows how often values in a dataset fall into different ranges (called bins).  
+It gives a visual sense of the data’s distribution—whether it’s skewed, symmetric, has gaps, etc.
+
+**Key points**
+
+- **Bins**: The horizontal axis is divided into intervals.  
+- **Counts**: The vertical axis shows how many data points fall into each bin.  
+- **Shape**: The overall shape tells you about the data’s spread, central tendency, and outliers.
+
+**Simple example with Matplotlib**
+
+```python
+import matplotlib.pyplot as plt
+
+# Sample data
+data = [2, 4, 4, 6, 9, 10, 12, 12, 13, 15]
+
+# Create histogram
+plt.hist(data, bins=5, edgecolor='black')   # 5 bins
+plt.xlabel('Value')
+plt.ylabel('Frequency')
+plt.title('Histogram of Sample Data')
+plt.show()
+```
+
+- `plt.hist()` automatically groups the data into the specified number of bins and draws bars for each bin.  
+- The `edgecolor='black'` argument just adds a border to each bar so they’re easier to see.
+
+In summary, a histogram is a visual tool that summarizes the frequency distribution of a dataset by grouping values into bins and displaying the counts as bars.",12_matplotlib_pyplot.pdf,"12_matplotlib_pyplot.pdf, 12_matplotlib_pyplot.pdf, 14_python_statistics.pdf",1,0.313,0.39
+What is a scatter plot?,A scatter plot shows the relationship between two numerical variables.,"**Direct answer:**  
+A scatter plot is a chart that shows individual data points as markers on a two‑dimensional grid, letting you see how two variables relate to each other.
+
+**Concept explained in simple terms**
+
+- **Axes**: The horizontal (x) and vertical (y) axes represent two different variables.
+- **Points**: Each data pair (x, y) is plotted as a single marker (dot, circle, etc.).
+- **Purpose**: It helps you spot patterns, clusters, or correlations between the two variables.
+
+**How to create one in Matplotlib**
+
+```python
+import matplotlib.pyplot as plt
+
+# Example data
+x = [1, 2, 3]
+y = [3, 2, 5]
+
+# Create the scatter plot
+plt.scatter(x, y, label=""samples"")
+
+# Add labels and title
+plt.xlabel(""X‑axis"")
+plt.ylabel(""Y‑axis"")
+plt.title(""Sample Scatter Plot"")
+plt.legend()
+
+# Show the figure
+plt.show()
+```
+
+- `plt.scatter()` is the function that draws the points.
+- `xlabel`, `ylabel`, and `title` add context to the plot.
+- `legend()` can label the data series if you have multiple.
+
+**Key take‑away**
+
+A scatter plot is a simple yet powerful way to visualize the relationship between two numeric variables, using individual markers to represent each observation.",12_matplotlib_pyplot.pdf,"12_matplotlib_pyplot.pdf, 13_matplotlib_quick_start.pdf, 13_matplotlib_quick_start.pdf",1,0.412,0.373
+What is Machine Learning?,Machine Learning enables computers to learn patterns from data and make predictions.,"**Machine learning** is a branch of artificial intelligence that teaches computers to learn patterns from data and use those patterns to make predictions or decisions without being explicitly programmed for each task.
+
+- **How it works**  
+  1. **Collect data** – Gather examples that include input features (e.g., age, income) and the desired output (e.g., loan approval).  
+  2. **Train a model** – Use an algorithm (like linear regression or a decision tree) to find a mapping from inputs to outputs.  
+  3. **Make predictions** – Apply the trained model to new, unseen data to predict the output.  
+  4. **Evaluate** – Measure how well the predictions match the true labels using metrics such as accuracy, precision, recall, or mean‑squared error.
+
+- **Key types**  
+  - **Supervised learning**: learns from labeled examples (classification or regression).  
+  - **Unsupervised learning**: finds structure in unlabeled data (clustering, dimensionality reduction).  
+  - **Reinforcement learning**: learns by interacting with an environment and receiving rewards.
+
+- **Practical example**  
+  ```python
+  from sklearn.linear_model import LogisticRegression
+  from sklearn.model_selection import train_test_split
+
+  # X: features, y: binary label (spam or not)
+  X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+  model = LogisticRegression()
+  model.fit(X_train, y_train)          # training
+  predictions = model.predict(X_test)  # prediction
+  ```
+
+  After training, you can evaluate the model’s accuracy or other metrics to see how well it generalizes to new emails.
+
+In short, machine learning automates the creation of predictive models by learning from data, allowing computers to perform tasks that would be difficult or impossible to code explicitly.",17_sklearn_getting_started.pdf,"18_sklearn_supervised_learning.pdf, 17_sklearn_getting_started.pdf, 19_sklearn_model_evaluation.pdf",1,0.387,0.389
+What is supervised learning?,Supervised learning uses labeled data to train a model.,"Supervised learning is a type of machine‑learning approach where a model learns a mapping from input features to known target labels using labeled examples.
+
+**Key points**
+
+- **Input–output pairs**: Each training example consists of a feature vector (the input) and a corresponding label (the output).  
+- **Learning objective**: The model adjusts its internal parameters so that, given a new input, it can predict the correct label.  
+- **Two main tasks**  
+  - *Classification*: Predicts discrete categories (e.g., spam vs. not spam).  
+  - *Regression*: Predicts continuous numeric values (e.g., house prices).  
+
+**Typical algorithms**
+
+- Classification: logistic regression, decision trees, support vector machines, etc.  
+- Regression: linear regression, random‑forest regression, etc.  
+
+In short, supervised learning uses labeled data to teach a model how to produce the correct output for new, unseen inputs.",18_sklearn_supervised_learning.pdf,"18_sklearn_supervised_learning.pdf, 19_sklearn_model_evaluation.pdf, 18_sklearn_supervised_learning.pdf",1,0.447,0.27
+What is classification?,Classification is a machine learning task that predicts categorical labels.,"**Classification** is a type of supervised learning in which a model learns to assign each input to one of several predefined categories (labels).  
+The model is trained on examples that already have the correct category, and it learns a mapping from the input features to the label.
+
+### Key points
+- **Goal**: Predict a *discrete* label (e.g., “spam” vs. “not spam”, “cat” vs. “dog”).
+- **Training data**: Each example consists of features (numbers, text, images, etc.) and a known class label.
+- **Common algorithms**:  
+  - Logistic regression  
+  - Decision trees  
+  - Support vector machines (SVM)  
+  - Random forests  
+  - k‑Nearest Neighbors (k‑NN)  
+  - Neural networks (for complex data like images)
+
+### How it works (simplified)
+1. **Feature extraction** – Convert raw data into a numeric representation.  
+2. **Model fitting** – The algorithm adjusts internal parameters so that the predicted label matches the true label as often as possible.  
+3. **Prediction** – For a new input, the model outputs the most likely class.
+
+### Example in scikit‑learn
+
+```python
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+# 1. Load data
+X, y = load_iris(return_X_y=True)
+
+# 2. Split into train / test
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# 3. Train a classifier
+clf = DecisionTreeClassifier()
+clf.fit(X_train, y_train)
+
+# 4. Predict on new data
+y_pred = clf.predict(X_test)
+
+# 5. Evaluate
+print(""Accuracy:"", accuracy_score(y_test, y_pred))
+```
+
+- **`DecisionTreeClassifier`** learns a tree that splits the feature space to separate the iris species.  
+- **`accuracy_score`** tells us the fraction of correct predictions on the test set.
+
+### Evaluation metrics (brief)
+- **Accuracy** – Overall fraction of correct predictions.  
+- **Precision** – Of all predicted positives, how many were actually positive.  
+- **Recall** – Of all actual positives, how many did we correctly predict.  
+- **F1 score** – Harmonic mean of precision and recall, useful when classes are imbalanced.
+
+Classification is the foundation for many real‑world tasks such as spam detection, medical diagnosis, and image recognition.",18_sklearn_supervised_learning.pdf,"18_sklearn_supervised_learning.pdf, 18_sklearn_supervised_learning.pdf, 19_sklearn_model_evaluation.pdf",1,0.434,0.07
+What is regression?,Regression is a machine learning task that predicts continuous numerical values.,"**Regression** is a type of supervised learning where the goal is to predict a continuous numeric value (e.g., house price, temperature, or sales amount) from input features.
+
+- **How it works**  
+  - You provide a dataset with input features (X) and a numeric target (y).  
+  - A regression algorithm learns a mapping from X to y.  
+  - After training, you can use the model to predict the target for new, unseen inputs.
+
+- **Common algorithms**  
+  - **Linear regression** – fits a straight‑line relationship.  
+  - **Random forest regression** – uses an ensemble of decision trees.  
+  - Others include support vector regression, gradient‑boosted trees, etc.
+
+- **Evaluation**  
+  - Metrics such as MAE (mean absolute error), MSE (mean squared error), and R‑squared are used to assess how close the predictions are to the true values.
+
+In short, regression turns labeled numeric data into a predictive model that outputs continuous values.",18_sklearn_supervised_learning.pdf,"19_sklearn_model_evaluation.pdf, 18_sklearn_supervised_learning.pdf, 17_sklearn_getting_started.pdf",1,0.44,0.184

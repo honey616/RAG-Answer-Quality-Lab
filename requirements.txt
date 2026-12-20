@@ -1,0 +1,12 @@
+pypdf
+numpy
+pandas
+sentence-transformers
+faiss-cpu
+scikit-learn
+streamlit
+openai
+python-dotenv
+ollama
+plotly
+ddgs
