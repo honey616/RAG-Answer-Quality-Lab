@@ -5,11 +5,6 @@ answers questions about Python and Data Science using a collection of
 PDF documents. It retrieves relevant information from a FAISS vector
 index and uses the Groq API to generate clear answers.
 
-## Live Demo
-
-Try the deployed application here: [RAG Answer Quality Lab --- Streamlit
-App](https://rag-answer-quality-lab-at8wft7e9mybfpwqrdghvi.streamlit.app/)
-
 ## Project Overview
 
 The goal of this project is to build a small knowledge assistant that
