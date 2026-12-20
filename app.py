@@ -70,8 +70,48 @@ st.markdown("""
 .section-label { color:#f4f5ff; font-size:1.1rem; font-weight:800; margin:1.1rem 0 .65rem; }
 div[data-testid="stChatMessage"] { background:linear-gradient(120deg,rgba(31,35,83,.92),rgba(20,38,65,.95)); border:1px solid var(--line); border-radius:16px; padding:1rem 1.2rem; margin:.8rem 0; }
 [data-testid="stChatMessageAvatar"],[data-testid="stChatMessageAvatarUser"],[data-testid="stChatMessageAvatarAssistant"] { display:none !important; }
-[data-testid="stChatInput"] { border:1.5px solid #9c70ff !important; border-radius:22px !important; background:#172442 !important; box-shadow:0 8px 30px rgba(0,0,0,.25); }
-[data-testid="stChatInput"] textarea { color:#f5f7ff !important; }
+/* Clean, balanced native Streamlit chat input */
+[data-testid="stChatInput"] {
+    background: transparent !important;
+    border: 1px solid rgba(157, 139, 255, .48) !important;
+    border-radius: 16px !important;
+    padding: 5px 8px !important;
+    min-height: 58px !important;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, .22) !important;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+[data-testid="stChatInput"]:focus-within {
+    border-color: #a995ff !important;
+    box-shadow: 0 0 0 3px rgba(157, 139, 255, .13),
+                0 8px 26px rgba(0, 0, 0, .22) !important;
+}
+[data-testid="stChatInput"] textarea {
+    color: #f5f7ff !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 12px 10px !important;
+    font-size: .96rem !important;
+    line-height: 1.45 !important;
+}
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #aebbd6 !important;
+    opacity: 1 !important;
+}
+[data-testid="stChatInput"] button {
+    background: linear-gradient(135deg, #7257c9, #4c5fa8) !important;
+    border: 1px solid rgba(190, 176, 255, .35) !important;
+    border-radius: 11px !important;
+    color: #ffffff !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    margin: 4px !important;
+    transition: transform .18s ease, filter .18s ease;
+}
+[data-testid="stChatInput"] button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
 div[data-testid="stMetric"] { background:linear-gradient(140deg,#1b2550,#142844); border:1px solid var(--line); padding:1rem; border-radius:15px; }
 hr { border-color:var(--line); }
 [data-testid="stSidebar"] {
@@ -302,8 +342,6 @@ page = st.sidebar.radio(
         "About Project"
     ]
 )
-
-st.sidebar.divider()
 
 st.sidebar.divider()
 
