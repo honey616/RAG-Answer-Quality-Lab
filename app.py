@@ -70,37 +70,45 @@ st.markdown("""
 .section-label { color:#f4f5ff; font-size:1.1rem; font-weight:800; margin:1.1rem 0 .65rem; }
 div[data-testid="stChatMessage"] { background:linear-gradient(120deg,rgba(31,35,83,.92),rgba(20,38,65,.95)); border:1px solid var(--line); border-radius:16px; padding:1rem 1.2rem; margin:.8rem 0; }
 [data-testid="stChatMessageAvatar"],[data-testid="stChatMessageAvatarUser"],[data-testid="stChatMessageAvatarAssistant"] { display:none !important; }
-/* Clean native Streamlit chat input */
+/* Compact native Streamlit chat input */
 [data-testid="stChatInput"] {
     background: rgba(18, 29, 55, .72) !important;
     border: 1px solid rgba(157, 139, 255, .38) !important;
-    border-radius: 18px !important;
-    padding: 6px 8px !important;
-    min-height: 62px !important;
-    box-shadow: 0 6px 22px rgba(0, 0, 0, .16) !important;
+    border-radius: 15px !important;
+    padding: 4px 7px !important;
+    min-height: 56px !important;
+    height: auto !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .14) !important;
     outline: none !important;
     transition: border-color .18s ease, box-shadow .18s ease;
 }
 [data-testid="stChatInput"]:focus-within {
     border-color: rgba(157, 139, 255, .72) !important;
     box-shadow: 0 0 0 2px rgba(157, 139, 255, .10),
-                0 6px 22px rgba(0, 0, 0, .16) !important;
+                0 5px 18px rgba(0, 0, 0, .14) !important;
 }
 [data-testid="stChatInput"] form,
-[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] > div {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
 [data-testid="stChatInput"] textarea,
 [data-testid="stChatInput"] textarea:focus {
     background: transparent !important;
     border: 0 !important;
     outline: none !important;
     box-shadow: none !important;
-}
-[data-testid="stChatInput"] textarea {
     color: #f5f7ff !important;
-    padding: 13px 12px !important;
-    font-size: .96rem !important;
-    line-height: 1.45 !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    padding: 10px 12px !important;
+    font-size: .94rem !important;
+    line-height: 1.35 !important;
     caret-color: #b9a8ff !important;
+    resize: none !important;
+    overflow-y: auto !important;
 }
 [data-testid="stChatInput"] textarea::placeholder {
     color: #aebbd6 !important;
@@ -110,11 +118,13 @@ div[data-testid="stChatMessage"] { background:linear-gradient(120deg,rgba(31,35,
 [data-testid="stChatInput"] button {
     background: #414b66 !important;
     border: 1px solid rgba(190, 198, 225, .18) !important;
-    border-radius: 11px !important;
+    border-radius: 10px !important;
     color: #c2c9dc !important;
-    min-width: 38px !important;
-    min-height: 38px !important;
-    margin: 4px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 3px !important;
     box-shadow: none !important;
     transition: background .18s ease, color .18s ease, transform .18s ease;
 }
