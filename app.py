@@ -70,46 +70,62 @@ st.markdown("""
 .section-label { color:#f4f5ff; font-size:1.1rem; font-weight:800; margin:1.1rem 0 .65rem; }
 div[data-testid="stChatMessage"] { background:linear-gradient(120deg,rgba(31,35,83,.92),rgba(20,38,65,.95)); border:1px solid var(--line); border-radius:16px; padding:1rem 1.2rem; margin:.8rem 0; }
 [data-testid="stChatMessageAvatar"],[data-testid="stChatMessageAvatarUser"],[data-testid="stChatMessageAvatarAssistant"] { display:none !important; }
-/* Clean, balanced native Streamlit chat input */
+/* Clean native Streamlit chat input */
 [data-testid="stChatInput"] {
-    background: transparent !important;
-    border: 1px solid rgba(157, 139, 255, .48) !important;
-    border-radius: 16px !important;
-    padding: 5px 8px !important;
-    min-height: 58px !important;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, .22) !important;
+    background: rgba(18, 29, 55, .72) !important;
+    border: 1px solid rgba(157, 139, 255, .38) !important;
+    border-radius: 18px !important;
+    padding: 6px 8px !important;
+    min-height: 62px !important;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .16) !important;
+    outline: none !important;
     transition: border-color .18s ease, box-shadow .18s ease;
 }
 [data-testid="stChatInput"]:focus-within {
-    border-color: #a995ff !important;
-    box-shadow: 0 0 0 3px rgba(157, 139, 255, .13),
-                0 8px 26px rgba(0, 0, 0, .22) !important;
+    border-color: rgba(157, 139, 255, .72) !important;
+    box-shadow: 0 0 0 2px rgba(157, 139, 255, .10),
+                0 6px 22px rgba(0, 0, 0, .16) !important;
+}
+[data-testid="stChatInput"] form,
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] textarea,
+[data-testid="stChatInput"] textarea:focus {
+    background: transparent !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
 }
 [data-testid="stChatInput"] textarea {
     color: #f5f7ff !important;
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    padding: 12px 10px !important;
+    padding: 13px 12px !important;
     font-size: .96rem !important;
     line-height: 1.45 !important;
+    caret-color: #b9a8ff !important;
 }
 [data-testid="stChatInput"] textarea::placeholder {
     color: #aebbd6 !important;
     opacity: 1 !important;
 }
+/* Muted send button while the input is empty */
 [data-testid="stChatInput"] button {
-    background: linear-gradient(135deg, #7257c9, #4c5fa8) !important;
-    border: 1px solid rgba(190, 176, 255, .35) !important;
+    background: #414b66 !important;
+    border: 1px solid rgba(190, 198, 225, .18) !important;
     border-radius: 11px !important;
-    color: #ffffff !important;
+    color: #c2c9dc !important;
     min-width: 38px !important;
     min-height: 38px !important;
     margin: 4px !important;
-    transition: transform .18s ease, filter .18s ease;
+    box-shadow: none !important;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
 }
-[data-testid="stChatInput"] button:hover {
-    filter: brightness(1.12);
+/* Purple send button when the user has typed text */
+[data-testid="stChatInput"]:has(textarea:not(:placeholder-shown)) button:not(:disabled) {
+    background: linear-gradient(135deg, #8066dc, #6554bd) !important;
+    border-color: rgba(190, 176, 255, .55) !important;
+    color: #ffffff !important;
+}
+[data-testid="stChatInput"] button:not(:disabled):hover {
+    filter: brightness(1.10);
     transform: translateY(-1px);
 }
 div[data-testid="stMetric"] { background:linear-gradient(140deg,#1b2550,#142844); border:1px solid var(--line); padding:1rem; border-radius:15px; }
@@ -331,8 +347,6 @@ st.sidebar.markdown("""
 </div>
 <div class="sidebar-kicker">RETRIEVAL · GENERATION · EVALUATION</div>
 """, unsafe_allow_html=True)
-
-st.sidebar.divider()
 
 page = st.sidebar.radio(
     "NAVIGATION",
