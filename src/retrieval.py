@@ -19,11 +19,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 INDEX_PATH = PROJECT_ROOT / "models" / "faiss_index" / "index.faiss"
 CHUNKS_PATH = PROJECT_ROOT / "models" / "faiss_index" / "chunks.pkl"
 
-EMBEDDING_MODEL_NAME = (
-    r"C:\Users\Honey Upadhyay\.cache\huggingface\hub"
-    r"\models--sentence-transformers--all-MiniLM-L6-v2"
-    r"\snapshots\1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
-)
+# Hugging Face embedding model
+EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 
 # ---------------------------------------------------------
@@ -36,18 +33,15 @@ if not INDEX_PATH.is_file():
 if not CHUNKS_PATH.is_file():
     raise FileNotFoundError(f"Chunks file not found: {CHUNKS_PATH}")
 
-if not Path(EMBEDDING_MODEL_NAME).is_dir():
-    raise FileNotFoundError(
-        f"Embedding model not found: {EMBEDDING_MODEL_NAME}"
-    )
-
+# Download model automatically if not available locally
 embedding_model = SentenceTransformer(
-    EMBEDDING_MODEL_NAME,
-    local_files_only=True
+    EMBEDDING_MODEL_NAME
 )
 
+# Load FAISS index
 index = faiss.read_index(str(INDEX_PATH))
 
+# Load document chunks
 with CHUNKS_PATH.open("rb") as file:
     chunks: list[dict[str, Any]] = pickle.load(file)
 
